@@ -7,6 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="เรียกโมจิ">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
 <title>เรียกน้องโมจิ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='12' width='56' height='40' rx='14' fill='%23ff7aa2'/%3E%3Crect x='20' y='24' width='6' height='12' rx='3' fill='%232a1a1e'/%3E%3Crect x='38' y='24' width='6' height='12' rx='3' fill='%232a1a1e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,5 +138,6 @@ else (async()=>{K=await cnKeys(secret);
   try{const c=JSON.parse(LS.get('mcCur')||'null');if(c&&Date.now()-c.t<15*60000){cur=c;$('cardT').textContent='เรียกว่า: '+(c.k==='text'?'“'+c.text+'”':LABEL[c.k]||'ข้อความ');setSteps('on','','');$('cancel').style.display='inline'}}catch(e){}
 })();
 </script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
