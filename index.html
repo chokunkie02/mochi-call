@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8ef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="เรียกโมจิ">
+<meta name="robots" content="noindex">
+<title>เรียกน้องโมจิ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='12' width='56' height='40' rx='14' fill='%23ff7aa2'/%3E%3Crect x='20' y='24' width='6' height='12' rx='3' fill='%232a1a1e'/%3E%3Crect x='38' y='24' width='6' height='12' rx='3' fill='%232a1a1e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--face:#ff7aa2;--cheek:#e0457a;--tint:#ffe6ee;--tint2:#ffc7d8;--dough:#fff8ef;--btm:#ecd9c8;--eye:#2a1a1e;--sub:#8a6f74;--ok:#2fae66}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--dough);color:var(--eye);font-family:'Mali','Leelawadee UI',sans-serif}
+  main{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:14px;padding:calc(22px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))}
+  .top{display:flex;align-items:center;gap:12px}
+  .mini{width:62px;height:42px;border-radius:14px;background:var(--face);flex:none;position:relative;box-shadow:0 4px 0 var(--cheek)}
+  .mini i{position:absolute;top:13px;width:7px;height:11px;border-radius:4px;background:var(--eye)}.mini i:nth-child(1){left:17px}.mini i:nth-child(2){right:17px}
+  .mini b{position:absolute;top:24px;width:10px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.mini b:nth-of-type(1){left:6px}.mini b:nth-of-type(2){right:6px}
+  h1{margin:0;font-size:24px;line-height:1.1}
+  .online{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--sub);margin-top:3px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#c9bcb6;box-shadow:0 0 0 3px #eee5e0}.dot.on{background:var(--ok);box-shadow:0 0 0 3px #d6f3e2}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pill{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:999px;padding:14px 10px;background:var(--tint);color:var(--eye);box-shadow:0 5px 0 var(--tint2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+  .pill:active,.pill.sent{transform:translateY(4px);box-shadow:0 1px 0 var(--tint2)}
+  .pill.hot{background:var(--face);color:#fff;box-shadow:0 5px 0 var(--cheek)}
+  .pill.wide{grid-column:1/-1}
+  .pill:disabled{opacity:.5}
+  .type{display:flex;gap:8px}.type input{flex:1;min-width:0;font:inherit;font-size:16px;border:2px solid var(--btm);border-radius:999px;padding:10px 16px;background:#fff;color:var(--eye);outline:none}
+  .type input:focus{border-color:var(--tint2)}.type .pill{padding:10px 18px;font-size:16px}
+  .card{background:#fff;border-radius:24px;box-shadow:0 5px 0 var(--btm);padding:16px 18px;margin-top:auto}
+  .card h2{margin:0 0 10px;font-size:17px}
+  .steps{display:flex;flex-direction:column;gap:9px;font-size:16px}
+  .st{display:flex;align-items:center;gap:10px;color:#b9aaa6}
+  .st .b{width:24px;height:24px;border-radius:50%;border:2px solid #e3d6d0;flex:none;display:grid;place-items:center;font-size:13px;color:#fff}
+  .st.on{color:var(--eye)}.st.on .b{background:var(--ok);border-color:var(--ok)}
+  .st.wait{color:var(--eye)}.st.wait .b{border-color:var(--face);animation:pulse 1s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 6px var(--tint)}}
+  .reply{margin-top:12px;background:var(--tint);border-radius:18px;padding:12px 14px;font-weight:700;font-size:18px;display:none}
+  .reply small{display:block;font-weight:500;font-size:13px;color:var(--sub);margin-bottom:2px}
+  .muted{font-size:13px;color:var(--sub);margin:8px 0 0}
+  .cancel{font:inherit;font-size:14px;background:none;border:0;color:var(--sub);text-decoration:underline;cursor:pointer;padding:0;margin-top:8px;display:none}
+  .nolink{margin:auto 0;text-align:center;color:var(--sub);font-size:17px;line-height:1.6}
+</style>
+</head>
+<body>
+<main id="app">
+  <div class="top"><div class="mini"><i></i><i></i><b></b><b></b></div>
+    <div><h1>เรียกน้องโมจิ</h1><div class="online"><span class="dot" id="dot"></span><span id="onl">กำลังดูว่าน้องเปิดอยู่ไหม…</span></div></div></div>
+  <div class="grid" id="btns">
+    <button class="pill" data-k="miss">คิดถึง</button>
+    <button class="pill hot" data-k="call">โทรไปไม่รับ!</button>
+    <button class="pill" data-k="urgent">มีธุระด่วน</button>
+    <button class="pill" data-k="chat">ทักแชตหน่อย</button>
+    <button class="pill wide" data-k="eat">กินข้าวยัง</button>
+  </div>
+  <div class="type"><input id="msg" maxlength="40" placeholder="พิมพ์สั้นๆ ก็ได้…" enterkeyhint="send"><button class="pill" id="sendTxt">ส่ง</button></div>
+  <div class="card">
+    <h2 id="cardT">ยังไม่ได้เรียก</h2>
+    <div class="steps">
+      <div class="st" id="s1"><span class="b">✓</span>ส่งถึงน้องแล้ว</div>
+      <div class="st" id="s2"><span class="b">✓</span><span>น้องเรียกอยู่ <span id="rep" style="color:var(--sub);font-size:14px"></span></span></div>
+      <div class="st" id="s3"><span class="b">✓</span><span id="s3t">เห็นแล้ว</span></div>
+    </div>
+    <div class="reply" id="ans"><small>ตอบกลับมาว่า</small><span id="ansT"></span></div>
+    <p class="muted" id="hint"></p>
+    <button class="cancel" id="cancel">ยกเลิกการเรียก</button>
+  </div>
+</main>
+<script>
+// The secret comes from the link (#t=...) and is never part of this page's source.
+// Messages go through two public MQTT brokers, encrypted with a key made from the secret.
+const $=id=>document.getElementById(id);
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let secret=(location.hash.match(/t=([a-z0-9-]{10,64})/)||[])[1]||LS.get('mcTopic')||'';
+if(secret)LS.set('mcTopic',secret);
+addEventListener('hashchange',()=>location.reload());
+const LABEL={miss:'คิดถึง',call:'โทรไปไม่รับ!',urgent:'มีธุระด่วน',chat:'ทักแชตหน่อย',eat:'กินข้าวยัง'};
+const te=new TextEncoder(),td=new TextDecoder();
+async function cnKeys(secret){const h=async x=>new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(secret+'|'+x)));
+  const room=[...(await h('room')).slice(0,12)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  return {base:'mochi-call/'+room,key:await crypto.subtle.importKey('raw',await h('key'),'AES-GCM',false,['encrypt','decrypt'])}}
+async function cnSeal(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(JSON.stringify(obj))));
+  const all=new Uint8Array(12+c.length);all.set(iv);all.set(c,12);let s='';all.forEach(b=>s+=String.fromCharCode(b));return btoa(s)}
+async function cnOpen(key,txt){try{const a=Uint8Array.from(atob(txt),c=>c.charCodeAt(0));return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},key,a.slice(12))))}catch(e){return null}}
+function MQ(url,id,onMsg,onUp){const o={ws:null,up:false,subs:[],q:[]};
+ const str=s=>{const b=te.encode(s);return [b.length>>8,b.length&255,...b]};
+ const pkt=(h,body)=>{let n=body.length;const len=[];do{let d=n%128;n=Math.floor(n/128);if(n)d|=128;len.push(d)}while(n);return new Uint8Array([h,...len,...body])};
+ let buf=new Uint8Array(0),ka=0;const send=p=>{if(o.ws&&o.ws.readyState===1)o.ws.send(p)};const subPkt=(t,k)=>pkt(0x82,[0,k+1,...str(t),0]);
+ o.pub=(t,m,ret)=>{const p=pkt(0x30|(ret?1:0),[...str(t),...te.encode(m)]);if(o.up){send(p);return true}if(o.q.length<20)o.q.push(p);return false};
+ o.sub=t=>{o.subs.push(t);if(o.up)send(subPkt(t,o.subs.length-1))};
+ function conn(){let ws;try{ws=new WebSocket(url,['mqtt'])}catch(e){setTimeout(conn,5000);return}ws.binaryType='arraybuffer';o.ws=ws;buf=new Uint8Array(0);
+  ws.onopen=()=>send(pkt(0x10,[...str('MQTT'),4,2,0,60,...str(id)]));
+  ws.onmessage=e=>{const a=new Uint8Array(e.data),b=new Uint8Array(buf.length+a.length);b.set(buf);b.set(a,buf.length);buf=b;
+   for(;;){if(buf.length<2)return;let m=1,n=0,i=1,d;do{if(i>=buf.length)return;d=buf[i++];n+=(d&127)*m;m*=128}while(d&128);if(buf.length<i+n)return;
+    const h=buf[0],body=buf.slice(i,i+n);buf=buf.slice(i+n);
+    if(h>>4===2){o.up=true;o.subs.forEach((t,k)=>send(subPkt(t,k)));o.q.splice(0).forEach(send);onUp&&onUp()}
+    else if(h>>4===3){const tl=(body[0]<<8)|body[1],t=td.decode(body.slice(2,2+tl));let p=2+tl;if(h&6)p+=2;try{onMsg(t,td.decode(body.slice(p)),!!(h&1))}catch(e){}}}};
+  ws.onclose=()=>{o.up=false;clearInterval(ka);onUp&&onUp();if(!o.dead)setTimeout(conn,4000)};ws.onerror=()=>{try{ws.close()}catch(e){}};
+  clearInterval(ka);ka=setInterval(()=>send(new Uint8Array([0xC0,0])),30000)}
+ conn();return o}
+let cur=null,K=null,mqs=[],lastHb=0;const seenEv=new Set();
+function setSteps(a,b,c){$('s1').className='st '+a;$('s2').className='st '+b;$('s3').className='st '+c}
+function online(){const on=Date.now()-lastHb<12*60000;$('dot').classList.toggle('on',on);
+  $('onl').textContent=!lastHb&&!mqs.some(m=>m.up)?'กำลังเชื่อมต่อ…':on?'น้องเปิดอยู่':'น้องไม่ได้เปิดอยู่ · ส่งไว้ได้ เปิดเมื่อไหร่จะเด้ง'}
+function done(){document.querySelectorAll('#btns .pill').forEach(b=>b.classList.remove('sent'));LS.set('mcCur','')}
+async function onMsg(t,m){if(!m)return;const o=await cnOpen(K.key,m);if(!o)return;
+  if(t===K.base+'/hb'){lastHb=Math.max(lastHb,Math.min(Date.now(),o.at||0));online();return}
+  if(t!==K.base+'/out'||!cur||o.cid!==cur.cid)return;const id=o.t+'|'+(o.n||'')+'|'+o.at;if(seenEv.has(id))return;seenEv.add(id);
+  if(o.at)lastHb=Math.max(lastHb,o.at);online();
+  if(o.t==='ring'){setSteps('on','wait','');$('rep').textContent='(ครั้งที่ '+o.n+')';$('hint').textContent='น้องสั่นเรียกอยู่ จนกว่าจะมีคนกดตอบ'}
+  if(o.t==='reply'){setSteps('on','on','on');$('s3t').textContent='เห็นแล้ว';$('ansT').textContent=o.text;$('ans').style.display='block';$('cardT').textContent='น้องตอบแล้ว';$('hint').textContent='';$('cancel').style.display='none';done();cur=null}
+  if(o.t==='missed'){setSteps('on','on','');$('s3t').textContent='ยังไม่เห็น';$('cardT').textContent='เรียกมา 5 นาทีแล้ว ยังไม่มีคนตอบ';$('hint').textContent='น้องยังสั่นอยู่ ถ้ามีคนเห็นจะตอบกลับมาที่นี่';}
+  if(o.t==='late'){$('hint').textContent='น้องเพิ่งเปิด ข้อความเก่าเกิน 30 นาทีเลยขึ้นเป็นข้อความเฉยๆ ไม่ได้สั่นเรียก';done();cur=null}}
+async function send(k,text){if(!K)return;const cid=Math.random().toString(36).slice(2,10);cur={cid,k,t:Date.now(),text};LS.set('mcCur',JSON.stringify(cur));
+  document.querySelectorAll('#btns .pill').forEach(b=>b.classList.toggle('sent',b.dataset.k===k));
+  $('cardT').textContent='เรียกว่า: '+(k==='text'?'“'+text+'”':LABEL[k]);$('ans').style.display='none';$('rep').textContent='';$('s3t').textContent='เห็นแล้ว';
+  setSteps('wait','','');$('cancel').style.display='inline';
+  const msg=await cnSeal(K.key,{k,text,cid,at:Date.now()});const ok=mqs.map(m=>m.pub(K.base+'/in',msg,true)).some(Boolean);
+  if(ok){setSteps('on','','');$('hint').textContent=$('dot').classList.contains('on')?'รอน้องเริ่มเรียก…':'น้องไม่ได้เปิดอยู่ ข้อความรอไว้ให้ น้องเปิดเมื่อไหร่จะเด้ง'}
+  else $('hint').textContent='เน็ตยังไม่ต่อ จะส่งให้ทันทีที่ต่อได้'}
+if(!secret){$('app').innerHTML='<p class="nolink">ลิงก์นี้ไม่ครบ<br>ขอลิงก์เต็มจากเจ้าของน้องโมจิอีกทีนะ</p>'}
+else (async()=>{K=await cnKeys(secret);
+  mqs=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'].map((u,i)=>MQ(u,'c'+i+Math.random().toString(36).slice(2,10),onMsg,online));
+  mqs.forEach(m=>{m.sub(K.base+'/out');m.sub(K.base+'/hb')});online();setInterval(online,30000);
+  document.querySelectorAll('#btns .pill').forEach(b=>b.onclick=()=>send(b.dataset.k));
+  $('sendTxt').onclick=()=>{const t=$('msg').value.trim();if(!t)return;send('text',t.slice(0,40));$('msg').value='';$('msg').blur()};
+  $('msg').onkeydown=e=>{if(e.key==='Enter')$('sendTxt').click()};
+  $('cancel').onclick=async()=>{if(!cur)return;const msg=await cnSeal(K.key,{k:'cancel',cid:cur.cid,at:Date.now()});mqs.forEach(m=>m.pub(K.base+'/in',msg,true));
+    $('cardT').textContent='ยกเลิกการเรียกแล้ว';setSteps('','','');$('hint').textContent='';$('cancel').style.display='none';done();cur=null};
+  // reopened the page during a call: pick the status up again (the last event is kept by the broker)
+  try{const c=JSON.parse(LS.get('mcCur')||'null');if(c&&Date.now()-c.t<15*60000){cur=c;$('cardT').textContent='เรียกว่า: '+(c.k==='text'?'“'+c.text+'”':LABEL[c.k]||'ข้อความ');setSteps('on','','');$('cancel').style.display='inline'}}catch(e){}
+})();
+</script>
+</body>
+</html>
